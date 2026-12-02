@@ -567,14 +567,15 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 (function(){
   // Set the real form URLs here — every Apply / Nominate button on the page uses them.
   var LINKS={apply:'#',nominate:'#'};
-  // How to Apply video: set ONE of these. youtube = the video ID (e.g. 'dQw4w9WgXcQ'), mp4 = a file path or URL.
-  var VIDEO={youtube:'',mp4:''};
+  // How to Apply video: set ONE of these. embed = full player URL (e.g. Zoho WorkDrive), youtube = the video ID, mp4 = a file path or URL.
+  var VIDEO={embed:'https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&appearance=light&themecolor=green',youtube:'',mp4:''};
   (function(){
     var box=document.getElementById('video'),btn=box.querySelector('button');
-    if(!VIDEO.youtube&&!VIDEO.mp4){btn.disabled=true;btn.querySelector('.cap').textContent='Video coming soon';return}
+    if(!VIDEO.embed&&!VIDEO.youtube&&!VIDEO.mp4){btn.disabled=true;btn.querySelector('.cap').textContent='Video coming soon';return}
     btn.addEventListener('click',function(){
       var el;
-      if(VIDEO.youtube){el=document.createElement('iframe');el.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(VIDEO.youtube)+'?autoplay=1&rel=0&playsinline=1';el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.title='How to Apply'}
+      if(VIDEO.embed){el=document.createElement('iframe');el.src=VIDEO.embed;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='How to Apply';el.style.background='#000'}
+      else if(VIDEO.youtube){el=document.createElement('iframe');el.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(VIDEO.youtube)+'?autoplay=1&rel=0&playsinline=1';el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.title='How to Apply'}
       else{el=document.createElement('video');el.src=VIDEO.mp4;el.controls=true;el.autoplay=true;el.playsInline=true}
       box.innerHTML='';box.appendChild(el);
     });
