@@ -152,17 +152,9 @@ section{padding:44px 0;scroll-margin-top:68px}
 .how{background:var(--soft)}
 .how .head{text-align:center;max-width:720px;margin:0 auto 28px}
 .how .head .lead{margin-top:14px}
-.video{position:relative;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px rgba(20,20,28,.16)}
-.video img,.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.video img{object-position:center}
-.video button{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,rgba(20,20,28,.05),rgba(20,20,28,.55));display:grid;place-items:center;color:#fff;font:inherit}
-.video .play{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(212,0,0,.22);transition:transform .2s,box-shadow .2s}
-.video .play svg{width:32px;height:32px;margin-left:5px}
-.video button:hover .play{transform:scale(1.06);box-shadow:0 0 0 18px rgba(212,0,0,.2)}
-.video .cap{position:absolute;left:24px;bottom:20px;font-weight:700;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.video button:disabled{cursor:default}
-.video button:disabled .play{background:rgba(255,255,255,.2);box-shadow:none}
-@media (max-width:520px){.video{border-radius:16px}.video .play{width:64px;height:64px}.video .play svg{width:24px;height:24px}.video .cap{left:16px;bottom:14px;font-size:14px}}
+.video{position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px rgba(20,20,28,.16)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+@media (max-width:520px){.video{border-radius:16px}}
 
 /* Jury */
 .jury{background:#fff}
@@ -432,8 +424,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
         <p class="lead">Watch this short video to see how to apply.</p>
       </div>
       <div class="video rv" id="video">
-        <img src="assets/video-poster.webp" alt="" width="800" height="450" loading="lazy" decoding="async">
-        <button type="button" aria-label="Play the How to Apply video"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap">How to Apply</span></button>
+        <iframe src="https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&amp;appearance=light&amp;themecolor=green" title="How to Apply video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
     <div class="next"><a href="#jury">Meet the National Jury <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></div>
@@ -566,20 +557,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <script>
 (function(){
   // Set the real form URLs here — every Apply / Nominate button on the page uses them.
-  var LINKS={apply:'#',nominate:'#'};
-  // How to Apply video: set ONE of these. embed = full player URL (e.g. Zoho WorkDrive), youtube = the video ID, mp4 = a file path or URL.
-  var VIDEO={embed:'https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&appearance=light&themecolor=green',youtube:'',mp4:''};
-  (function(){
-    var box=document.getElementById('video'),btn=box.querySelector('button');
-    if(!VIDEO.embed&&!VIDEO.youtube&&!VIDEO.mp4){btn.disabled=true;btn.querySelector('.cap').textContent='Video coming soon';return}
-    btn.addEventListener('click',function(){
-      var el;
-      if(VIDEO.embed){el=document.createElement('iframe');el.src=VIDEO.embed;el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;el.title='How to Apply';el.style.background='#000'}
-      else if(VIDEO.youtube){el=document.createElement('iframe');el.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(VIDEO.youtube)+'?autoplay=1&rel=0&playsinline=1';el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.title='How to Apply'}
-      else{el=document.createElement('video');el.src=VIDEO.mp4;el.controls=true;el.autoplay=true;el.playsInline=true}
-      box.innerHTML='';box.appendChild(el);
-    });
-  })();
+  var LINKS={apply:'#',nominate:'https://creatorapp.zohopublic.in/bhartiairtelfoundation/teacher-excellence-award/form-perma/Referral/KdJXGd8Fk2659q19RvXE7QGWT2fkDWenDsqaNnBmBR0nEfxgQfa3FsKxnaDggGA75V4rNj2GbxTzn1WQx2ZpuW4pvRmmURUsWA4J'};
   [].forEach.call(document.querySelectorAll('[data-cta]'),function(a){var u=LINKS[a.getAttribute('data-cta')];if(u&&u!=='#'){a.href=u;a.target='_blank';a.rel='noopener'}});
 
   var bar=document.getElementById('bar'),dock=document.getElementById('dock'),txt=document.getElementById('dockTxt');
