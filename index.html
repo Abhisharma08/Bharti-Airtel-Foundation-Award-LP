@@ -153,7 +153,7 @@ section{padding:44px 0;scroll-margin-top:68px}
 .how .head{text-align:center;max-width:720px;margin:0 auto 28px}
 .how .head .lead{margin-top:14px}
 .video{position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px rgba(20,20,28,.16)}
-.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video img,.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .video button{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:transparent;display:grid;place-items:center;padding-bottom:12%;box-sizing:border-box;color:#fff;font:inherit}
 .video .play{width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(212,0,0,.22);transition:transform .2s,box-shadow .2s}
 .video .play svg{width:30px;height:30px;margin-left:5px}
@@ -560,10 +560,17 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 (function(){
   // Set the real form URLs here — every Apply / Nominate button on the page uses them.
   var LINKS={apply:'https://www.theteacherapp.org/?playstore=true',nominate:'https://creatorapp.zohopublic.in/bhartiairtelfoundation/teacher-excellence-award/form-perma/Referral/KdJXGd8Fk2659q19RvXE7QGWT2fkDWenDsqaNnBmBR0nEfxgQfa3FsKxnaDggGA75V4rNj2GbxTzn1WQx2ZpuW4pvRmmURUsWA4J'};
-  // How to Apply video: thumbnail first, Zoho player loads on click.
-  var VIDEO_URL='https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&appearance=light&themecolor=green';
+  // How to Apply video: thumbnail first; on click play the MP4 directly (one click), falling back to the Zoho player.
+  var VIDEO_MP4='https://files-accl.zohoexternal.in/public/workdrive-external/download/6z0zq179e387b52294c8fb52a6fcf28035b54';
+  var VIDEO_EMBED='https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&appearance=light&themecolor=green';
   (function(){var box=document.getElementById('video'),btn=box&&box.querySelector('button');if(!btn)return;
-    btn.addEventListener('click',function(){var f=document.createElement('iframe');f.src=VIDEO_URL;f.title='How to Apply video';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.background='#000';box.innerHTML='';box.appendChild(f)});
+    function embed(){var f=document.createElement('iframe');f.src=VIDEO_EMBED;f.title='How to Apply video';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.background='#000';box.innerHTML='';box.appendChild(f)}
+    btn.addEventListener('click',function(){
+      var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.poster='assets/video-thumb.webp';v.setAttribute('aria-label','How to Apply video');v.style.background='#000';v.style.objectFit='contain';
+      v.addEventListener('error',embed,{once:true});v.src=VIDEO_MP4;
+      box.innerHTML='';box.appendChild(v);
+      var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotSupportedError')embed()});
+    });
   })();
   [].forEach.call(document.querySelectorAll('[data-cta]'),function(a){var u=LINKS[a.getAttribute('data-cta')];if(u&&u!=='#'){a.href=u;a.target='_blank';a.rel='noopener'}});
 
