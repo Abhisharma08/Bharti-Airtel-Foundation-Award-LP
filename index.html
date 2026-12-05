@@ -153,8 +153,12 @@ section{padding:44px 0;scroll-margin-top:68px}
 .how .head{text-align:center;max-width:720px;margin:0 auto 28px}
 .how .head .lead{margin-top:14px}
 .video{position:relative;width:100%;max-width:380px;margin:0 auto;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px rgba(20,20,28,.16)}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-@media (max-width:520px){.video{border-radius:16px}}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.video button{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;background:transparent;display:grid;place-items:center;padding-bottom:12%;box-sizing:border-box;color:#fff;font:inherit}
+.video .play{width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(212,0,0,.22);transition:transform .2s,box-shadow .2s}
+.video .play svg{width:30px;height:30px;margin-left:5px}
+.video button:hover .play{transform:scale(1.06);box-shadow:0 0 0 18px rgba(212,0,0,.2)}
+@media (max-width:520px){.video{border-radius:16px}.video .play{width:64px;height:64px}.video .play svg{width:24px;height:24px}}
 
 /* Jury */
 .jury{background:#fff}
@@ -422,7 +426,8 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
         <p class="lead">Watch this short video to see how to apply.</p>
       </div>
       <div class="video rv" id="video">
-        <iframe src="https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&amp;appearance=light&amp;themecolor=green" title="How to Apply video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <img src="assets/video-thumb.webp" alt="How to Apply video – Teacher Excellence Award" width="760" height="1352" loading="lazy" decoding="async">
+        <button type="button" aria-label="Play the How to Apply video"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button>
       </div>
     </div>
     <div class="next"><a href="#jury">Meet the National Jury <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></div>
@@ -555,6 +560,11 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 (function(){
   // Set the real form URLs here — every Apply / Nominate button on the page uses them.
   var LINKS={apply:'https://www.theteacherapp.org/?playstore=true',nominate:'https://creatorapp.zohopublic.in/bhartiairtelfoundation/teacher-excellence-award/form-perma/Referral/KdJXGd8Fk2659q19RvXE7QGWT2fkDWenDsqaNnBmBR0nEfxgQfa3FsKxnaDggGA75V4rNj2GbxTzn1WQx2ZpuW4pvRmmURUsWA4J'};
+  // How to Apply video: thumbnail first, Zoho player loads on click.
+  var VIDEO_URL='https://workdrive.zohoexternal.in/embed/6z0zq179e387b52294c8fb52a6fcf28035b54?toolbar=false&appearance=light&themecolor=green';
+  (function(){var box=document.getElementById('video'),btn=box&&box.querySelector('button');if(!btn)return;
+    btn.addEventListener('click',function(){var f=document.createElement('iframe');f.src=VIDEO_URL;f.title='How to Apply video';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.style.background='#000';box.innerHTML='';box.appendChild(f)});
+  })();
   [].forEach.call(document.querySelectorAll('[data-cta]'),function(a){var u=LINKS[a.getAttribute('data-cta')];if(u&&u!=='#'){a.href=u;a.target='_blank';a.rel='noopener'}});
 
   var bar=document.getElementById('bar'),dock=document.getElementById('dock'),txt=document.getElementById('dockTxt');
